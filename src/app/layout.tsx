@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-neutral-200 bg-[#F7F5F2]">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 py-6 text-sm text-neutral-600 sm:flex-row sm:items-center sm:px-6 lg:px-8">
             <p className="font-medium text-neutral-800">
-              suitmedia frontend test
+              Suitmedia
             </p>
             <Link
               href="/ideas"

@@ -112,8 +112,8 @@ export default function IdeasContent() {
         ) : (
           <>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-              {items.map((idea) => (
-                <PostCard key={idea.id} idea={idea} />
+              {items.map((idea, index) => (
+                <PostCard key={idea.id} idea={idea} index={index} />
               ))}
             </div>
 

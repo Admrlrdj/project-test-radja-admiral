@@ -24,8 +24,7 @@ export default async function SectionPage({ params }: PageProps<"/[section]">) {
           {title}
         </h1>
         <p className="mt-3 max-w-xl text-base text-neutral-600">
-          Coming soon. This route exists to verify active menu navigation for{" "}
-          {title}.
+          Coming soon.
         </p>
         <Link
           href="/ideas"

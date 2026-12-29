@@ -5,7 +5,13 @@ import type { IdeaItem } from "@/types/idea";
 
 interface PostCardProps {
   idea: IdeaItem;
+  index: number;
 }
+
+const CARD_THUMBNAILS = [
+  "/images/thumbnail-social.jpg",
+  "/images/thumbnail-influencer.png",
+] as const;
 
 function formatPublishedDate(rawDate: string): string {
   const parsed = new Date(rawDate.replace(" ", "T"));
@@ -20,45 +26,15 @@ function formatPublishedDate(rawDate: string): string {
     .toUpperCase();
 }
 
-const LEGACY_ASSET_HOST = "https://assets.suitdev.com/";
-const ACTIVE_ASSET_HOST = "https://suitmedia.static-assets.id/";
-
-function resolveImageCandidates(idea: IdeaItem): string[] {
-  const rawUrls = [
-    idea.medium_image?.[0]?.url,
-    idea.small_image?.[0]?.url,
-  ].filter((url): url is string => Boolean(url));
-
-  // Suitmedia's test API still returns legacy assets.suitdev.com URLs (403);
-  // prefer the active suitmedia.static-assets.id CDN mirror first.
-  const ordered: string[] = [];
-  for (const url of rawUrls) {
-    if (url.startsWith(LEGACY_ASSET_HOST)) {
-      ordered.push(url.replace(LEGACY_ASSET_HOST, ACTIVE_ASSET_HOST));
-    }
-    ordered.push(url);
-  }
-
-  return Array.from(new Set(ordered));
-}
-
-export default function PostCard({ idea }: PostCardProps) {
-  const candidates = resolveImageCandidates(idea);
-
-  const [imageIndex, setImageIndex] = useState(0);
+export default function PostCard({ idea, index }: PostCardProps) {
+  const thumbnailUrl = CARD_THUMBNAILS[index % CARD_THUMBNAILS.length];
   const [imageLoaded, setImageLoaded] = useState(false);
-
-  const activeImageUrl = candidates[imageIndex];
-
-  const handleImageError = () => {
-    setImageLoaded(false);
-    setImageIndex((prev) => prev + 1);
-  };
+  const [imageError, setImageError] = useState(false);
 
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-neutral-200/90 bg-white shadow-xs transition-shadow duration-200 hover:shadow-md">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
-        {activeImageUrl ? (
+        {!imageError ? (
           <>
             {!imageLoaded && (
               <div
@@ -66,18 +42,16 @@ export default function PostCard({ idea }: PostCardProps) {
                 className="absolute inset-0 animate-pulse bg-neutral-200"
               />
             )}
-            {/* Native img preserves explicit lazy loading and fallback across external Suitmedia asset URLs. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={activeImageUrl}
+              src={thumbnailUrl}
               alt={idea.title}
               width={400}
               height={300}
               loading="lazy"
               decoding="async"
-              referrerPolicy="no-referrer"
               onLoad={() => setImageLoaded(true)}
-              onError={handleImageError}
+              onError={() => setImageError(true)}
               className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${
                 imageLoaded ? "opacity-100" : "opacity-0"
               }`}
