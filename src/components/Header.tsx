@@ -48,15 +48,17 @@ export default function Header() {
         <Link
           href="/ideas"
           onClick={() => setMobileMenuOpen(false)}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-md px-1 text-xl font-bold tracking-tight text-white focus-visible:outline-white"
+          className="inline-flex min-h-[44px] items-center rounded-md px-1 focus-visible:outline-white"
         >
-          <span
-            aria-hidden="true"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-white text-sm font-extrabold text-[#C94A00]"
-          >
-            S
-          </span>
-          <span>suitmedia</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/suitmedia-white.png"
+            alt="Suitmedia"
+            width={120}
+            height={48}
+            fetchPriority="high"
+            className="h-9 w-auto object-contain sm:h-10"
+          />
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex">

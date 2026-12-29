@@ -20,11 +20,30 @@ function formatPublishedDate(rawDate: string): string {
     .toUpperCase();
 }
 
-export default function PostCard({ idea }: PostCardProps) {
-  const candidates = [
+const LEGACY_ASSET_HOST = "https://assets.suitdev.com/";
+const ACTIVE_ASSET_HOST = "https://suitmedia.static-assets.id/";
+
+function resolveImageCandidates(idea: IdeaItem): string[] {
+  const rawUrls = [
     idea.medium_image?.[0]?.url,
     idea.small_image?.[0]?.url,
   ].filter((url): url is string => Boolean(url));
+
+  // Suitmedia's test API still returns legacy assets.suitdev.com URLs (403);
+  // prefer the active suitmedia.static-assets.id CDN mirror first.
+  const ordered: string[] = [];
+  for (const url of rawUrls) {
+    if (url.startsWith(LEGACY_ASSET_HOST)) {
+      ordered.push(url.replace(LEGACY_ASSET_HOST, ACTIVE_ASSET_HOST));
+    }
+    ordered.push(url);
+  }
+
+  return Array.from(new Set(ordered));
+}
+
+export default function PostCard({ idea }: PostCardProps) {
+  const candidates = resolveImageCandidates(idea);
 
   const [imageIndex, setImageIndex] = useState(0);
   const [imageLoaded, setImageLoaded] = useState(false);

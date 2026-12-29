@@ -10,9 +10,8 @@ import { useIdeasQuery } from "@/hooks/useIdeasQuery";
 const CMS_BANNER_DATA = {
   title: "Ideas",
   subtitle: "Where all our great things begin",
-  imageUrl:
-    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80",
-  imageAlt: "Digital team collaborating around laptops in a studio workspace",
+  imageUrl: "/images/ideas-banner.jpg",
+  imageAlt: "Hand-drawn product and website wireframe sketches on a dark studio board",
 };
 
 export default function IdeasContent() {
