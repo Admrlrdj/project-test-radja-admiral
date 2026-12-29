@@ -39,4 +39,4 @@ npm run start    # jalankan hasil production build
 
 ## Catatan
 
-Saat pengujian dilakukan, domain gambar dari respons API (`assets.suitdev.com`) mengembalikan status `403`. Agar tampilan daftar artikel tetap stabil dan tidak menampilkan gambar rusak, card menggunakan dua aset thumbnail lokal di `public/images/` secara bergantian.
+Saat pengujian dilakukan, domain gambar dari respons API mengembalikan status `403`. Agar tampilan daftar artikel tetap stabil dan tidak menampilkan gambar rusak, card menggunakan dua aset thumbnail lokal di `public/images/` secara bergantian.
